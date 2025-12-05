@@ -1,0 +1,52 @@
+function displayMessage(text, sender) {
+    const chatHistory = document.getElementById('chat-history');
+    const messageDiv = document.createElement('div');
+    messageDiv.classList.add('message', sender);
+    messageDiv.innerHTML = text; // Use innerHTML to allow for bolding from logic
+
+    chatHistory.appendChild(messageDiv);
+    // Scroll to the latest message
+    chatHistory.scrollTop = chatHistory.scrollHeight;
+}
+
+function generateCoachResponse(userInput) {
+    const lowerInput = userInput.toLowerCase();
+    
+    // --- Simulation Logic ---
+    if (lowerInput.includes("html") || lowerInput.includes("css") || lowerInput.includes("javascript")) {
+        return "You're interested in *Front-End Development*. That's a great choice! Focus on mastering a framework like React or Vue for better job prospects.";
+    } else if (lowerInput.includes("python") || lowerInput.includes("java") || lowerInput.includes("backend")) {
+        return "You might prefer *Back-End Development*. I suggest looking into Spring Boot (Java) or Django/Flask (Python). Knowledge of databases like SQL is crucial here.";
+    } else if (lowerInput.includes("data") || lowerInput.includes("ai") || lowerInput.includes("machine learning")) {
+        return "The *Data Science/AI* field is booming. Start with Python and its libraries (Pandas, Scikit-learn). A strong understanding of statistics is essential.";
+    } else if (lowerInput.includes("path") || lowerInput.includes("career")) {
+        return "To recommend a career path, I need to know your *current skill level* (beginner, intermediate, expert) and what technologies excite you the most.";
+    } else if (lowerInput.includes("salary") || lowerInput.includes("money")) {
+        return "Salary depends heavily on your *location* and *years of experience*. Always research current market rates on sites like Glassdoor or LinkedIn.";
+    } else if (lowerInput.includes("thank")) {
+        return "You're welcome! Feel free to ask another question.";
+    } else {
+        return "I'm a simple coach simulator. I can give specific advice if you mention a *technology* (e.g., HTML, Python) or a *broad topic* (e.g., career path, salary).";
+    }
+}
+
+function sendMessage() {
+    const userInputField = document.getElementById('user-input');
+    const userInput = userInputField.value.trim();
+
+    if (userInput === "") return;
+
+    // 1. Display User Message
+    displayMessage(userInput, 'user');
+
+    // 2. Clear input field
+    userInputField.value = '';
+
+    // 3. Get and Display Coach Response (Simulating delay)
+    const coachResponse = generateCoachResponse(userInput);
+    
+    // Simulating a thinking delay
+    setTimeout(() => {
+        displayMessage(coachResponse, 'coach');
+    }, 800);
+}
